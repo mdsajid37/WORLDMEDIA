@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Delivery Information</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .section {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn {
+            background-color: #000000;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e06a00;
+        }
+
+        .btn-outline {
+            background: none;
+            border: 1px solid #ff7a00;
+            color: #ff7a00;
+        }
+
+        .product-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+
+        .product-image {
+            width: 70px;
+            height: 70px;
+            border-radius: 5px;
+            object-fit: cover;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-name {
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .product-meta {
+            color: #666;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .price-summary {
+            margin: 20px 0;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .total {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+
+        .coupon-group {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .coupon-input {
+            flex: 1;
+        }
+
+        .checkbox-group {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        .delivery-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="section">
+            <h2>Delivery Information</h2>
+            <form id="deliveryForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="division">Division</label>
+                    <select id="division" name="division" required>
+                        <option value="">Select Division</option>
+                        <option value="dhaka">Dhaka</option>
+                        <option value="chittagong">Chittagong</option>
+                        <option value="khulna">Khulna</option>
+                        <option value="rajshahi">Rajshahi</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="district">District</label>
+                    <select id="district" name="district" required>
+                        <option value="">Select District</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="upazila">Upazila</label>
+                    <select id="upazila" name="upazila" required>
+                        <option value="">Select Upazila</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Full Address</label>
+                    <textarea id="address" name="address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="onlinePayment" name="paymentMethod" value="online" checked>
+                            <label for="onlinePayment">Online Payment</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="cashOnDelivery" name="paymentMethod" value="cash">
+                            <label for="cashOnDelivery">Cash on Delivery</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Delivery Method</label>
+                    <div class="radio-group">
+                        <div class="radio-option">
+                            <input type="radio" id="courierService" name="deliveryMethod" value="courier" checked>
+                            <label for="courierService">Courier Service</label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="shopPickup" name="deliveryMethod" value="pickup">
+                            <label for="shopPickup">Shop Pickup</label>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="section">
+            <h2>Order Summary</h2>
+            
+            <div class="product-item">
+                <img src="https://scontent.fcgp27-1.fna.fbcdn.net/v/t39.30808-6/527199918_122151739874613790_271183294563963450_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=833d8c&_nc_eui2=AeFuTWM6CQRoSSC2aAp0II5QY3nLjBIA-e9jecuMEgD570eYDiBK7hD91tTlJh2xcJbIOrigRe9Y2kcJcxfS48ji&_nc_ohc=BaQ5-gtKS7cQ7kNvwHvc4Q1&_nc_oc=Adli3n82dChelYml9z_0zPjBl6ZKoxwSBiSW-U1UdvXOdZMewCpT0OOs_ptfwM_yJFg&_nc_zt=23&_nc_ht=scontent.fcgp27-1.fna&_nc_gid=KXbezEs4xsNEdSmrc8VI9Q&oh=00_AfVxmjCeG0S3BrD5n4Xni-xaUp4f4pWvliKDJBwPNj87Ew&oe=689A3826" alt="Nike Air Max running shoes in black and white" class="product-image">
+                <div class="product-details">
+                    <div class="product-name">Galaxy S24 Ultra 5G</div>
+                    <div class="product-meta">
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-item">
+                <img src="https://scontent.fcgp27-1.fna.fbcdn.net/v/t39.30808-6/528598232_122152139822613790_4500033395132720871_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=aa7b47&_nc_eui2=AeGVje8cYH1s3cMv6ghTGfdMmaGbfyAizCmZoZt_ICLMKQG0p_nercvgqv5txFaYoDIhMBXJSE_IJJ6mvXCOllYY&_nc_ohc=l8ixp4IpXfUQ7kNvwEu8rkq&_nc_oc=Adn7DQt5WE9Rla-rOYP-wuaRiK4PDxZtg_LkMGknxY1aUYBNG1BUtGEeMjjr_wMEIz4&_nc_zt=23&_nc_ht=scontent.fcgp27-1.fna&_nc_gid=SfxaSxJ2IxWqLHZpdy4jYw&oh=00_AfUgYwk80BGfMslWHikdaZKsXISfZOOtaiMaJv5uUc9BlQ&oe=689AC3C5" alt="Gray cotton t-shirt with round neck" class="product-image">
+                <div class="product-details">
+                    <div class="product-name">Galaxy S24 Ultra 5G</div>
+                    <div class="product-meta">
+                        <span>color: white</span>
+                        <span>color: black</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="coupon-group">
+                <input type="text" id="couponCode" placeholder="Enter coupon code" class="coupon-input">
+                <button id="applyCoupon" class="btn-outline btn">Apply</button>
+            </div>
+
+            <div class="price-summary">
+                <div class="price-row">
+                    <span>Sub Total</span>
+                    <span>$185.00</span>
+                </div>
+                <div class="price-row">
+                    <span>Delivery Fee</span>
+                    <span>$10.00</span>
+                </div>
+                <div class="price-row">
+                    <span>Discount</span>
+                    <span>$0.00</span>
+                </div>
+                <div class="price-row total">
+                    <span>Total</span>
+                    <span>$195.00</span>
+                </div>
+            </div>
+
+            <p class="delivery-note">Estimated delivery: 2-4 business days</p>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="terms" required>
+                <label for="terms">I agree to the Terms & Conditions and Return Policy</label>
+            </div>
+
+            <button id="confirmOrder" class="btn" style="width: 100%;">Confirm & Place Order</button>
+        </section>
+    </div>
+
+    <script>
+        // Simple district and upazila population based on division selection
+        const districtMap = {
+            dhaka: ['Dhaka', 'Gazipur', 'Narayanganj', 'Tangail'],
+            chittagong: ['Chittagong', 'Cox\'s Bazar', 'Rangamati', 'Bandarban'],
+            khulna: ['Khulna', 'Bagerhat', 'Satkhira', 'Jessore'],
+            rajshahi: ['Rajshahi', 'Natore', 'Pabna', 'Sirajganj']
+        };
+
+        const upazilaMap = {
+            dhaka: ['Dhamrai', 'Dohar', 'Keraniganj', 'Nawabganj'],
+            gazipur: ['Gazipur Sadar', 'Kaliganj', 'Kapasia', 'Sreepur'],
+            chittagong: ['Anwara', 'Banshkhali', 'Boalkhali', 'Chandanaish'],
+            'cox\'s bazar': ['Chakaria', 'Cox\'s Bazar Sadar', 'Kutubdia', 'Maheshkhali']
+        };
+
+        document.getElementById('division').addEventListener('change', function() {
+            const division = this.value;
+            const districtSelect = document.getElementById('district');
+            
+            districtSelect.innerHTML = '<option value="">Select District</option>';
+            
+            if (division && districtMap[division]) {
+                districtMap[division].forEach(district => {
+                    const option = document.createElement('option');
+                    option.value = district.toLowerCase();
+                    option.textContent = district;
+                    districtSelect.appendChild(option);
+                });
+            }
+        });
+
+        document.getElementById('district').addEventListener('change', function() {
+            const district = this.value;
+            const upazilaSelect = document.getElementById('upazila');
+            
+            upazilaSelect.innerHTML = '<option value="">Select Upazila</option>';
+            
+            if (district && upazilaMap[district]) {
+                upazilaMap[district].forEach(upazila => {
+                    const option = document.createElement('option');
+                    option.value = upazila.toLowerCase();
+                    option.textContent = upazila;
+                    upazilaSelect.appendChild(option);
+                });
+            }
+        });
+
+        // Coupon application
+        document.getElementById('applyCoupon').addEventListener('click', function() {
+            const couponCode = document.getElementById('couponCode').value;
+            const discountElement = document.querySelectorAll('.price-row')[2].lastElementChild;
+            
+            if (couponCode === 'SAVE10') {
+                discountElement.textContent = '$18.50';
+                const totalElement = document.querySelector('.total span:last-child');
+                totalElement.textContent = '$176.50';
+                alert('Coupon applied successfully! 10% discount added.');
+            } else {
+                alert('Invalid coupon code. Please try again.');
+            }
+        });
+
+        // Form submission
+        document.getElementById('confirmOrder').addEventListener('click', function() {
+            const formValid = document.getElementById('deliveryForm').checkValidity() && 
+                             document.getElementById('terms').checked;
+            
+            if (formValid) {
+                alert('Your order has been placed successfully!');
+                // In a real app, submit form data to server here
+            } else {
+                alert('Please complete all required fields and accept the terms.');
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,233 @@
+@media (max-width: 992px) {
+  #banner .details {
+    text-align: center;
+  }
+  #banner h2 {
+    font-size: 40px;
+  }
+  #banner a {
+  margin-bottom: 20px;
+  }
+
+  #banner {
+    z-index: 1;
+    padding: 20px 0;
+  }
+
+#banner .offer {
+top: 0;
+left: 75%;
+width: 80px;
+height:80px;
+}
+
+#banner .offer h3 {
+  font-size: 20px;
+ 
+ }
+
+  #mobile_footer {
+    z-index: 2;
+  }
+
+ #product .container{
+  padding: 0 30px;
+ }
+
+
+ #buying-product .buying_nav .slick-track{
+  margin-left: 0;
+ }
+
+.magnifier{
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+#buying-product .buying_contains h6 {
+  font-size: 30px;
+ }
+
+ #buying-product .icon .social_media{
+  margin-top: 4px;
+  margin-left: 30px;
+}
+
+#buying-product .social_text span img {
+  width: 40px;
+  height:40px;
+}
+
+#buying-product .social_text span img {
+width: 48px;
+height:48px;
+}
+
+#buying-product .social_text span {
+  font-size: 12px;
+}
+
+#buying-product .social_media h5 {
+margin-left: 20px;
+}
+
+#buying-product .social_media a {
+width: 30px;
+height: 30px;
+}
+
+#date_timer .cowndown{
+  padding: 0 30px;
+  padding-bottom: 70px;
+}
+#date_timer ul li{
+width: 80px;
+height: 80px;
+}
+
+ul li span{
+font-size: 28px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 4px;
+}
+
+/* #date_timer .fruit_img{
+  margin-bottom: 70px;
+} */
+
+#Featured-Products{
+  padding: 0 20px;
+}
+
+#Featured-Products .Featured_cart{
+padding: 20px;
+}
+
+#Featured-Products h3{
+font-size: 30px;
+}
+
+#video .information h5{
+  display: none;
+}
+
+#video .information span{
+  display: none;
+}
+
+#video .information{
+  padding: 150px 195px;
+  left: 0;
+}
+
+#video .container{
+ padding: 20px;
+}
+
+#news_feed{
+  padding-top: 450px;
+}
+
+#news_feed .text-subscribe{
+ text-align: center;
+ margin-bottom: 20px;
+}
+
+#news_feed .subscribe-container{
+ text-align: center;
+ margin-bottom: 20px;
+}
+
+
+#news_feed .subscribe{
+  padding: 20px 0;
+  display: block;
+}
+#news_feed .subscribe img{
+display: none;
+}
+#news_feed .subscribe-container{
+  width: 100%;
+}
+#news_feed .text-subscribe{
+  width: 100%;
+}
+
+ #news_feed .news_card{
+      padding-bottom: 0;
+}
+
+#news_feed .month {
+  bottom: 220px;
+  left: 50px;
+}
+
+ footer .footer_details {
+    flex-direction: column;
+    align-items: start;
+    /* gap: 30px; */
+  }
+
+  footer .about{
+    padding-left: 30px;
+  }
+
+  footer .instagram{
+    padding-left: 30px;
+  }
+
+  footer .account {
+  margin-top: 45px;
+}
+  footer .helps {
+  margin-top: 15px;
+}
+  footer .proxy {
+  margin-top: 15px;
+}
+  footer .instagram {
+  margin-top: 15px;
+}
+
+footer .footer_payment{
+  margin-left: 15px;
+ 
+}
+
+
+footer .footer_icon .pragraph p {
+font-size: 13px;
+margin-left: 30px;
+margin-bottom: 30px;
+}
+
+footer .footer_icon{
+  display: inline-flex;
+  flex-direction: column;
+}
+
+footer .social {
+margin-right: 135px;
+margin-bottom: 30px;
+/* display: none; */
+}
+
+footer {
+  padding-bottom: 200px;
+}
+
+
+
+
+/* popup start */
+
+#popup_add {
+  width: 100%;
+  margin-left: 0;
+  z-index: 55;
+}
+/* popup ends */
+
+}
